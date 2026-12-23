@@ -1,25 +1,14 @@
-# Security Rules
+# Handling private data
 
-## Agent History
+## Session audits
 
-- Read only the history that is necessary for the audit.
-- Extract patterns and counts. Do not copy full transcripts.
-- Remove passwords, tokens, private keys, cookies, and personal identifiers.
-- Store a session identifier only when it is necessary to verify a pattern.
-- Do not publish the audit without a new review for private data.
+Search only the history needed to answer the question. Summarize patterns and counts. Omit transcripts, personal identifiers and session IDs unless an ID is essential for verification. Review the result for private data before sharing.
 
 ## Credentials
 
-- Store a private key in a protected credential file or an agent.
-- Do not store a password in a shell alias, a repository, or a command line.
-- Do not print a credential to verify that it exists.
-- Use a reference to a secret, not the secret value.
-- Rotate a credential when a command or log exposed it.
+Use a credential manager or a protected key file. Reference secrets by name. Never print their values or embed them in commands, aliases or repository files. If a credential appears in logs, arrange for rotation.
 
-## Fleet Repository
+## Before committing
 
-- Do not add raw session exports.
-- Do not add environment files.
-- Do not add authentication databases or browser profiles.
-- Run `./scripts/check.sh` before a commit.
+Review the staged diff for raw exports, environment files, authentication databases and browser profiles. Run `./scripts/check.sh`. The scanner recognizes common credential patterns and cannot establish that a file is safe to publish.
 

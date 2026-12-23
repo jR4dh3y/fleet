@@ -115,7 +115,7 @@ Read `references/critic-prompt.md` for the prompt template. Each critic gets:
 
 ### Step 3. Lead Judgment
 
-Same framework as the interrogate skill. You're a pragmatic lead, not an aggregator.
+Weigh the evidence and explain which interpretation you trust.
 
 Categorize findings:
 - **Act on.** Architectural problems worth fixing now
