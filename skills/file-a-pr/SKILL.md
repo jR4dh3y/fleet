@@ -25,6 +25,8 @@ Do not file a pull request when the diff does not match the user's goal.
 
 Do not rewrite a shared or published branch without user authority. If a rebase is not safe, report the conflict and stop before opening the pull request.
 
+For any UI change or other visible result, test the changed flow in the real app or runtime. Capture a Before screenshot from the PR base and an After screenshot from the final PR head. Use the same view, data, viewport, and interaction state where possible. Use an isolated checkout for the base if switching branches would disturb local changes.
+
 ## Write
 
 Use a concise title that explains why the change matters. Follow the repository's title style.
@@ -39,6 +41,10 @@ Good: perf(server): cut websocket frame size by 70% with compression
 Use a number only when test evidence proves it.
 
 Start the description with the user problem. Then explain the solution and the checks. Do not start with a file list or an implementation inventory.
+
+For a major change or overhaul, include a `Before and after` table with `Area`, `Before`, and `After` columns. Show what changed for users or operators in each affected area. Use measured values only when verified.
+
+For visible changes, append a `Visual verification` section with the Before and After screenshots embedded and labeled. Use image links reviewers can access and check that the images render on the PR. When a capture or attachment is blocked, report the missing evidence and the reason under `Limits`. Keep both comparison sections above the final agent disclosure.
 
 Use this structure when the repository has no template:
 
